@@ -1,0 +1,454 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private self-managed client account document containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "hairNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredStylist": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "preferredPlatform": {
+          "type": "string",
+          "enum": ["Instagram", "TikTok", "Facebook", "WhatsApp", "X", "LinkedIn", "Pinterest", "Website", "Referral"]
+        },
+        "socialHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notificationsEnabled": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "preferredPlatform", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Non-PII public member card displayed in the Who Just Joined feed.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "preferredPlatform": {
+          "type": "string",
+          "enum": ["Instagram", "TikTok", "Facebook", "WhatsApp", "X", "LinkedIn", "Pinterest", "Website", "Referral"]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["client", "admin"]
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "preferredPlatform", "role", "joinedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Client lead record captured for Thato Hair Salon CRM.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "socialPlatform": {
+          "type": "string",
+          "enum": ["Instagram", "TikTok", "Facebook", "WhatsApp", "X", "LinkedIn", "Pinterest", "Website", "Referral"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Booked", "Converted"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "email", "socialPlatform", "status", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Salon service reservation owned by a client account.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "clientEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 180
+        },
+        "clientPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "stylistName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "priceZar": {
+          "type": "number"
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "maxLength": 10
+        },
+        "timeSlot": {
+          "type": "string",
+          "pattern": "^[0-9]{2}:[0-9]{2}$",
+          "maxLength": 5
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "rescheduled", "completed", "cancelled"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "referenceCode": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "clientName",
+        "clientEmail",
+        "clientPhone",
+        "serviceId",
+        "serviceName",
+        "stylistName",
+        "priceZar",
+        "durationMinutes",
+        "date",
+        "timeSlot",
+        "status",
+        "referenceCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Editorial hair care article published by Thato Hair Salon.",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "excerpt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 320
+        },
+        "content": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 8000
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Hair Care", "Protective Styles", "Color Guide", "Salon News"]
+        },
+        "readMinutes": {
+          "type": "number"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "title",
+        "excerpt",
+        "content",
+        "category",
+        "readMinutes",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Parent live chat conversation thread between a client and the salon.",
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "lastMessage": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lastSenderRole": {
+          "type": "string",
+          "enum": ["client", "admin"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["clientId", "clientName", "lastMessage", "lastSenderRole", "status", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a live chat conversation subcollection.",
+      "type": "object",
+      "properties": {
+        "senderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["client", "admin"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Trusted admin record granting salon staff privileges.",
+      "type": "object",
+      "properties": {
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["active"]
+    },
+    "SeedMeta": {
+      "title": "SeedMeta",
+      "description": "One-time metadata sentinel preventing repeated demo data seeding.",
+      "type": "object",
+      "properties": {
+        "seeded": {
+          "type": "boolean"
+        },
+        "seededBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["seeded", "seededBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private PII profile for a client's self-managed account."
+    },
+    "/usersPublic/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Non-PII public member card used by the Who Just Joined feed."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "CRM leads captured across social platforms with owner/admin isolation."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Salon booking appointments owned by clients and managed by salon admins."
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Published salon blog articles (public read) and drafts (owner/admin read)."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Live chat parent threads keyed by the client's UID."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages belonging to a live chat thread, gated by parent thread ownership."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Server-managed admin registry (read-only to owner)."
+    },
+    "/appMeta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedMeta" },
+      "description": "Application metadata sentinel docs such as one-time seed state."
+    }
+  }
+}

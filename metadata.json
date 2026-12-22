@@ -1,0 +1,6 @@
+{
+  "name": "Thato Hair Salon",
+  "description": "Modern booking, appointment scheduling, editorial hair journal, lead CRM dashboard, live client chat, and social media hub for Thato Hair Salon.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
